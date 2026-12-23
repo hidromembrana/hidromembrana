@@ -23,7 +23,11 @@ import { Loader2, CheckCircle2 } from "lucide-react"
 import { useState } from "react"
 import { Turnstile } from "@marsidev/react-turnstile"
 
-export function ContactForm() {
+interface ContactFormProps {
+    siteKey: string
+}
+
+export function ContactForm({ siteKey }: ContactFormProps) {
     const { sendEmail, isSubmitting, isSuccess, reset } = useSendEmail()
     const [token, setToken] = useState<string | null>(null)
 
@@ -130,7 +134,7 @@ export function ContactForm() {
 
                 <div className="flex justify-center">
                     <Turnstile
-                        siteKey={process.env.TURNSTILE_SITE_KEY || ""}
+                        siteKey={siteKey}
                         onSuccess={(token) => setToken(token)}
                         onError={() => setToken(null)}
                         onExpire={() => setToken(null)}

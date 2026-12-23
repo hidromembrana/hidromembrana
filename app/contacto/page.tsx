@@ -69,7 +69,7 @@ export default function ContactoPage() {
 
                     {/* Columna Derecha: Formulario */}
                     <div className="lg:col-span-2 bg-card rounded-2xl p-6 md:p-8 shadow-sm border">
-                        <ContactForm />
+                        <ContactForm siteKey={process.env.TURNSTILE_SITE_KEY || ""} />
                     </div>
                 </div>
             </div>
