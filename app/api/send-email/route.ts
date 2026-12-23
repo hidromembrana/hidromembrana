@@ -76,12 +76,21 @@ export async function POST(request: Request) {
                 );
         }
 
-        const data = await resend.emails.send({
+        const { data, error } = await resend.emails.send({
             from: fromEmail,
             to: process.env.EMAIL_TO as string,
             subject: subject,
             html: htmlContent,
         });
+
+        // Resend no lanza excepciones: devuelve el fallo en `error`
+        if (error) {
+            console.error('Resend rejected the email:', error);
+            return NextResponse.json(
+                { error: 'No pudimos enviar tus datos. Inténtalo de nuevo o escríbenos por WhatsApp.' },
+                { status: 502 }
+            );
+        }
 
         return NextResponse.json(data);
     } catch (error) {

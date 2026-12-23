@@ -73,6 +73,7 @@ export function AddToCartDialog({ product, children, variant = "default" }: AddT
     const productCategory = String(product.category || "")
     const productId = String(product.id || "")
     const isGeosynthetic = productCategory === "geomembrana" || productCategory === "geotextil"
+    const hasThickness = productId === "geomembrana-hdpe" || productId === "instalacion-geomembranas"
     const isWelding = productId === "soldadura-hdpe"
     const isService = productCategory === "servicios"
     const isSimple = !isGeosynthetic && !isWelding && !isService
@@ -112,7 +113,7 @@ export function AddToCartDialog({ product, children, variant = "default" }: AddT
 
         if (isGeosynthetic) {
             config.calculationMode = values.calculationMode
-            if (productId === "geomembrana-hdpe") {
+            if (hasThickness) {
                 config.thickness = values.thickness
             }
             if (values.calculationMode === "dimensions") {
@@ -200,7 +201,7 @@ export function AddToCartDialog({ product, children, variant = "default" }: AddT
                             {/* Specifics: Geosynthetics */}
                             {isGeosynthetic && (
                                 <div className="space-y-4">
-                                    {(productId === "geomembrana-hdpe" || productId === "instalacion-geomembranas") && (
+                                    {hasThickness && (
                                         <FormField
                                             control={form.control}
                                             name="thickness"

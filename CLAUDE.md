@@ -57,13 +57,6 @@ Config keys and values appear in the quotation email through the `translations` 
 
 Tailwind 4 has no config file: theme tokens, including `brand-blue`, `brand-cyan` and `--image-brand-gradient`, live in `app/globals.css`. Dark mode is class-based through `next-themes`. Contact details and the WhatsApp link are centralized in `lib/config.ts`.
 
-## Known issues
-
-Remove each entry once it is fixed.
-
-- The Resend SDK returns `{ data, error }` instead of throwing. `app/api/send-email/route.ts` does not check `error`, so rejected emails return 200 and the forms show success.
-- `AddToCartDialog` shows the thickness field for `instalacion-geomembranas`, but `onSubmit` only saves it for `geomembrana-hdpe`, so the value is lost.
-
 ## Deployment
 
 Hosted on Netlify (`hidromembrana.netlify.app`), deployed from GitHub. Work goes to `develop` and is merged into `main` by pull request.

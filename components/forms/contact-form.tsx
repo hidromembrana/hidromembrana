@@ -30,6 +30,7 @@ interface ContactFormProps {
 export function ContactForm({ siteKey }: ContactFormProps) {
     const { sendEmail, isSubmitting, isSuccess, reset } = useSendEmail()
     const [token, setToken] = useState<string | null>(null)
+    const [captchaKey, setCaptchaKey] = useState(0)
 
     const form = useForm<ContactFormValues>({
         resolver: zodResolver(contactFormSchema),
@@ -49,8 +50,10 @@ export function ContactForm({ siteKey }: ContactFormProps) {
         const success = await sendEmail('contact', values, token)
         if (success) {
             form.reset()
-            setToken(null) // Reset token on success
+        } else {
+            setCaptchaKey((key) => key + 1) // Recarga el captcha para poder reintentar
         }
+        setToken(null) // Los tokens de Turnstile son de un solo uso
     }
 
     if (isSuccess) {
@@ -134,6 +137,7 @@ export function ContactForm({ siteKey }: ContactFormProps) {
 
                 <div className="flex justify-center">
                     <Turnstile
+                        key={captchaKey}
                         siteKey={siteKey}
                         onSuccess={(token) => setToken(token)}
                         onError={() => setToken(null)}
